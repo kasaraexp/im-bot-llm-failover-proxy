@@ -1,0 +1,13 @@
+services:
+  im-llm-failover:
+    build: .
+    container_name: im-llm-failover
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:4311:4311"
+    environment:
+      PRIMARY_API_KEY: "${PRIMARY_API_KEY}"
+      FALLBACK_1_API_KEY: "${FALLBACK_1_API_KEY}"
+      FALLBACK_2_API_KEY: "${FALLBACK_2_API_KEY}"
+    volumes:
+      - ./config.json:/app/config.json:ro
