@@ -1,0 +1,42 @@
+{
+  "host": "127.0.0.1",
+  "port": 4311,
+  "timeoutMs": 20000,
+  "retryStatuses": [408, 429, 500, 502, 503, 504],
+  "circuitBreaker": {
+    "failureThreshold": 2,
+    "cooldownMs": 45000
+  },
+  "upstreams": [
+    {
+      "name": "primary",
+      "baseUrl": "https://api.primary-gateway.example/v1",
+      "apiKeyEnv": "PRIMARY_API_KEY",
+      "authType": "auto",
+      "modelMap": {
+        "bot-fast": "deepseek-chat",
+        "bot-smart": "claude-sonnet-4-5"
+      }
+    },
+    {
+      "name": "fallback_1",
+      "baseUrl": "https://api.fallback-one.example/v1",
+      "apiKeyEnv": "FALLBACK_1_API_KEY",
+      "authType": "auto",
+      "modelMap": {
+        "bot-fast": "deepseek/deepseek-chat",
+        "bot-smart": "anthropic/claude-sonnet-4.5"
+      }
+    },
+    {
+      "name": "fallback_2",
+      "baseUrl": "https://api.fallback-two.example/v1",
+      "apiKeyEnv": "FALLBACK_2_API_KEY",
+      "authType": "bearer",
+      "modelMap": {
+        "bot-fast": "gpt-4.1-mini",
+        "bot-smart": "gpt-4.1"
+      }
+    }
+  ]
+}
